@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\MlssStudio.Core\MlssStudio.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <UseAppHost>true</UseAppHost>
+    <HotAvalonia>$(IsDebug)</HotAvalonia>
+    <HotAvaloniaMode>Balanced</HotAvaloniaMode>
+    <HotAvaloniaHotkey>Alt+F5</HotAvaloniaHotkey>
+    <HotAvaloniaAutoEnable>$(IsExe)</HotAvaloniaAutoEnable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>Assets\\Icons\\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.18" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.18" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.18" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.18" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.18" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <PackageReference Include="HotAvalonia" Version="3.*" PrivateAssets="All" Publish="True" />
+  </ItemGroup>
+
+  <Target Name="EscapeHotAvaloniaWeaverConfiguration"
+          AfterTargets="HotAvaloniaGenerateFodyConfig"
+          BeforeTargets="FodyTarget"
+          Condition="'$(HotAvalonia)' == 'true'">
+    <PropertyGroup>
+      <_HotAvaloniaProjectRoot>$([System.IO.Path]::GetDirectoryName('$(MSBuildProjectDirectory)'))</_HotAvaloniaProjectRoot>
+      <_HotAvaloniaEscapedProjectRoot>$(_HotAvaloniaProjectRoot.Replace('&amp;', '&amp;amp;'))</_HotAvaloniaEscapedProjectRoot>
+      <WeaverConfiguration>$(WeaverConfiguration.Replace('$(_HotAvaloniaProjectRoot)', '$(_HotAvaloniaEscapedProjectRoot)'))</WeaverConfiguration>
+      <_HotAvaloniaEscapedSolutionDir Condition="'$(SolutionDir)' != ''">$(SolutionDir.Replace('&amp;', '&amp;amp;'))</_HotAvaloniaEscapedSolutionDir>
+      <WeaverConfiguration Condition="'$(SolutionDir)' != ''">$(WeaverConfiguration.Replace('$(SolutionDir)', '$(_HotAvaloniaEscapedSolutionDir)'))</WeaverConfiguration>
+    </PropertyGroup>
+  </Target>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\Icons\app.ico" />
+    <AvaloniaResource Include="Assets\Icons\Lucide\*.svg" />
+    <AvaloniaResource Include="Assets\Icons\preview.png" />
+    <AvaloniaResource Include="Assets\Icons\tilemap.png" />
+    <AvaloniaResource Include="Assets\Icons\solidmap.png" />
+    <AvaloniaResource Include="Assets\Icons\warp.png" />
+    <AvaloniaResource Include="Assets\Icons\layer-bottom.png" />
+    <AvaloniaResource Include="Assets\Icons\layer-middle.png" />
+    <AvaloniaResource Include="Assets\Icons\layer-top.png" />
+    <AvaloniaResource Include="Assets\Icons\pencil.png" />
+    <None Include="Assets\Icons\app-16.png" />
+    <None Include="Assets\Icons\app-48.png" />
+  </ItemGroup>
+</Project>
+
