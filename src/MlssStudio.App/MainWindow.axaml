@@ -1,0 +1,422 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:MlssStudio.App.Controls"
+        x:Class="MlssStudio.App.MainWindow"
+        Title="{Binding WindowTitle}"
+        Icon="avares://MlssStudio.App/Assets/Icons/app.ico"
+        Width="1920"
+        Height="1080"
+        MinWidth="1200"
+        MinHeight="760"
+        Classes="appWindow"
+        mc:Ignorable="d"
+        Closing="Window_Closing"
+        KeyDown="Window_KeyDown">
+
+  <Window.Resources>
+    <StreamGeometry x:Key="LucideCheck">M20,6 9,17 4,12</StreamGeometry>
+    <StreamGeometry x:Key="LucideTriangleAlertOutline">M21.73,18 13.73,4 A2,2 0 0 0 10.27,4 L2.27,18 A2,2 0 0 0 4,21 H20 A2,2 0 0 0 21.73,18</StreamGeometry>
+  </Window.Resources>
+
+  <Window.KeyBindings>
+    <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+    <KeyBinding Gesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+    <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveCommand}" />
+  </Window.KeyBindings>
+
+  <DockPanel Margin="0">
+    <Border DockPanel.Dock="Top" Classes="headerSurface" Height="40">
+      <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+        <Menu Grid.Column="0" Classes="topMenu">
+          <MenuItem Header="File" Classes="topMenuRoot">
+            <MenuItem Header="New Project..." Classes="topMenuItem" InputGesture="Ctrl+N" Click="FileNewProjectMenuItem_Click" />
+            <MenuItem Header="Open Project..." Classes="topMenuItem" InputGesture="Ctrl+O" Click="FileOpenMenuItem_Click" />
+            <MenuItem Name="RecentProjectsMenuItem" Header="Recent Projects" Classes="topMenuItem" IsEnabled="False" />
+            <Separator />
+            <MenuItem Header="Save Project" Classes="topMenuItem" InputGesture="Ctrl+S" Command="{Binding SaveCommand}" IsEnabled="{Binding CanSave}" />
+            <MenuItem Header="Close Project" Classes="topMenuItem" InputGesture="Ctrl+W" Click="FileCloseMenuItem_Click" IsEnabled="{Binding HasOpenSession}" />
+            <Separator />
+            <MenuItem Header="Exit" Classes="topMenuItem" Click="FileExitMenuItem_Click" />
+          </MenuItem>
+          <MenuItem Header="Edit" Classes="topMenuRoot">
+            <MenuItem Header="Undo" Classes="topMenuItem" InputGesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+            <MenuItem Header="Redo" Classes="topMenuItem" InputGesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+          </MenuItem>
+          <MenuItem Header="View" Classes="topMenuRoot">
+            <MenuItem Header="Preview" Classes="topMenuItem" Command="{Binding SelectPreviewModeCommand}" />
+            <MenuItem Header="Tilemap" Classes="topMenuItem" Command="{Binding SelectTilemapModeCommand}" />
+            <MenuItem Header="Collision Overlay" Classes="topMenuItem" Command="{Binding SelectSolidmapModeCommand}" />
+            <MenuItem Header="Warps" Classes="topMenuItem" Command="{Binding SelectWarpsModeCommand}" />
+          </MenuItem>
+          <MenuItem Header="Tools" Classes="topMenuRoot">
+            <MenuItem Header="mGBA Playtest" Classes="topMenuItem" Click="LaunchMgbaButton_Click" IsEnabled="{Binding HasOpenSession}" />
+          </MenuItem>
+          <MenuItem Header="Help" Classes="topMenuRoot">
+            <MenuItem Header="About MLSS Studio" Classes="topMenuItem" Click="HelpAboutMenuItem_Click" />
+          </MenuItem>
+        </Menu>
+
+        <Border Grid.Column="1"
+                Classes="stateBadge"
+                Classes.saved="{Binding IsSavedState}"
+                Classes.unsaved="{Binding IsDirty}"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="{Binding DirtyStateText}" Classes="statusPrimary" FontWeight="SemiBold" />
+            <Viewbox Width="16" Height="16" Stretch="Uniform" IsVisible="{Binding IsDirty}">
+              <Canvas Width="24" Height="24">
+                <Path Classes="stateIconUnsaved" Data="{StaticResource LucideTriangleAlertOutline}" />
+                <Path Classes="stateIconUnsaved" Data="M12,9 V13" />
+                <Path Classes="stateIconUnsaved" Data="M12,17 H12.01" />
+              </Canvas>
+            </Viewbox>
+            <Viewbox Width="16" Height="16" Stretch="Uniform" IsVisible="{Binding IsSavedState}">
+              <Canvas Width="24" Height="24">
+                <Path Classes="stateIconSaved" Data="{StaticResource LucideCheck}" />
+              </Canvas>
+            </Viewbox>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <Grid Margin="10,10,10,10" RowDefinitions="Auto,*">
+      <Border Grid.Row="0" Classes="tabRegionSurface" Height="40">
+        <Grid ColumnDefinitions="Auto,*">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Button Classes="mainTabItem"
+                    Classes.selected="{Binding IsMapTabSelected}"
+                    Command="{Binding SelectMapTabCommand}"
+                    Content="Map" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="1" Classes="pageSurface" IsVisible="{Binding IsMapTabSelected}">
+          <Grid RowDefinitions="*,Auto">
+            <Grid Grid.Row="0" Margin="0" RowDefinitions="*" ColumnDefinitions="Auto,Auto,*">
+              <Border Grid.Row="0" Grid.Column="0" Classes="sidebarShell">
+                <Grid Width="514" RowDefinitions="Auto,Auto,*">
+                  <Border Grid.Row="0" Width="514" Classes="editorSurface">
+                    <Grid RowDefinitions="Auto,Auto">
+                      <Border Grid.Row="0" Padding="0">
+                        <Canvas Name="UnifiedTilesetCanvas"
+                                Width="512"
+                                Height="512"
+                                PointerPressed="UnifiedTilesetCanvas_PointerPressed"
+                                PointerMoved="UnifiedTilesetCanvas_PointerMoved"
+                                PointerReleased="UnifiedTilesetCanvas_PointerReleased"
+                                PointerExited="UnifiedTilesetCanvas_PointerExited">
+                          <Image Source="{Binding TilesetBackgroundImage}" Width="512" Height="512" Stretch="Fill" RenderOptions.BitmapInterpolationMode="None" />
+                          <Image Source="{Binding Tileset1Image}" Width="512" Height="256" Stretch="Fill" Canvas.Left="0" Canvas.Top="0" RenderOptions.BitmapInterpolationMode="None" />
+                          <Image Source="{Binding Tileset2Image}" Width="512" Height="256" Stretch="Fill" Canvas.Left="0" Canvas.Top="256" RenderOptions.BitmapInterpolationMode="None" />
+                          <controls:MarchingAntsRect SelectionRect="{Binding TilesetSelectionRect}" IsSelectionVisible="{Binding TilesetSelectionVisible}" Width="512" Height="512" Canvas.Left="0" Canvas.Top="0" IsHitTestVisible="False" />
+                        </Canvas>
+                      </Border>
+
+                      <Border Grid.Row="1" Classes="tileInfoSurface">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <TextBlock Grid.Column="0"
+                                     HorizontalAlignment="Left"
+                                     VerticalAlignment="Center"
+                                     Classes="techText"
+                                     FontWeight="SemiBold"
+                                     Text="{Binding HoverTileText}" />
+                          <TextBlock Grid.Column="1"
+                                     Margin="12,0,0,0"
+                                     HorizontalAlignment="Right"
+                                     VerticalAlignment="Center"
+                                     Classes="statusMuted techText"
+                                     Text="16x16" />
+                        </Grid>
+                      </Border>
+                    </Grid>
+                  </Border>
+
+                  <Border Grid.Row="1" Width="514" Margin="0,8,0,0" Classes="layerStripSurface">
+                    <ItemsControl ItemsSource="{Binding LayerPanelItems}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <UniformGrid Columns="3" Rows="2" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Border Height="28"
+                                  CornerRadius="0"
+                                  Classes="layerItem"
+                                  Classes.focused="{Binding IsFocused}"
+                                  Classes.hidden="{Binding IsHidden}">
+                            <Grid ColumnDefinitions="*,Auto">
+                              <Button Grid.ColumnSpan="2"
+                                      BorderThickness="0"
+                                      Background="Transparent"
+                                      Command="{Binding ToggleFocusCommand}"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch" />
+                              <TextBlock Grid.Column="0"
+                                         Margin="10,0,0,0"
+                                         HorizontalAlignment="Left"
+                                         VerticalAlignment="Center"
+                                         TextAlignment="Left"
+                                         Classes="layerItemLabel"
+                                         Text="{Binding Name}" />
+                              <Button Grid.Column="1"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,6,0"
+                                      Width="18"
+                                      Height="18"
+                                      Classes="layerEyeButton"
+                                      Classes.hidden="{Binding IsHidden}"
+                                      Command="{Binding ToggleVisibilityCommand}">
+                                <Canvas Width="16" Height="12">
+                                  <Path Classes="layerEyeStroke" Data="M1,6 C3,2 13,2 15,6 C13,10 3,10 1,6 Z" />
+                                  <Ellipse Classes="layerEyeStroke" Canvas.Left="6" Canvas.Top="4" Width="4" Height="4" />
+                                  <Line Classes="layerEyeStroke" StartPoint="2,11" EndPoint="14,1" IsVisible="{Binding EyeSlashVisible}" />
+                                </Canvas>
+                              </Button>
+                            </Grid>
+                          </Border>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </Border>
+
+                  <Border Grid.Row="2" Width="514" Margin="0,8,0,0" Classes="roomBrowserSurface">
+                    <Grid RowDefinitions="Auto,*">
+                      <Border Grid.Row="0" Classes="roomBrowserHeader">
+                        <TextBox Classes="editorInput roomSearchInput"
+                                 Watermark="Search room (index/name)"
+                                 Text="{Binding RoomSearchText, Mode=TwoWay}" />
+                      </Border>
+                      <ListBox Grid.Row="1"
+                               Classes="roomList"
+                               ItemsSource="{Binding FilteredRooms}"
+                               PointerPressed="RoomList_PointerPressed"
+                               SelectedItem="{Binding SelectedRoom}">
+                        <ListBox.ContextMenu>
+                          <ContextMenu Classes="studioMenu">
+                            <MenuItem Classes="studioMenuItem" Header="View Map Data..." Click="ViewMapDataMenuItem_Click" />
+                          </ContextMenu>
+                        </ListBox.ContextMenu>
+                      </ListBox>
+                    </Grid>
+                  </Border>
+                </Grid>
+              </Border>
+
+              <Border Grid.Row="0" Grid.Column="1" Classes="toolPaletteSurface">
+                <StackPanel Spacing="0">
+                  <StackPanel Spacing="4">
+                    <Button Width="32" Height="32" Classes="toolPaletteItem" Classes.selected="{Binding IsModePreviewSelected}" Command="{Binding SelectPreviewModeCommand}" ToolTip.Tip="Preview">
+                      <Image Classes="toolPaletteImage" Source="avares://MlssStudio.App/Assets/Icons/preview.png" />
+                    </Button>
+                    <Button Width="32" Height="32" Classes="toolPaletteItem" Classes.selected="{Binding IsModeTilemapSelected}" Command="{Binding SelectTilemapModeCommand}" ToolTip.Tip="Tilemap">
+                      <Image Classes="toolPaletteImage" Source="avares://MlssStudio.App/Assets/Icons/tilemap.png" />
+                    </Button>
+                    <Button Width="32" Height="32" Classes="toolPaletteItem" Classes.selected="{Binding IsModeSolidmapSelected}" Command="{Binding SelectSolidmapModeCommand}" ToolTip.Tip="Collision overlay (read-only)">
+                      <Image Classes="toolPaletteImage" Source="avares://MlssStudio.App/Assets/Icons/solidmap.png" />
+                    </Button>
+                    <Button Width="32" Height="32" Classes="toolPaletteItem" Classes.selected="{Binding IsModeWarpsSelected}" Command="{Binding SelectWarpsModeCommand}" ToolTip.Tip="Warps">
+                      <Image Classes="toolPaletteImage" Source="avares://MlssStudio.App/Assets/Icons/warp.png" />
+                    </Button>
+                  </StackPanel>
+
+                  <Border Classes="toolPaletteSharedLine" IsVisible="{Binding IsPaintingSectionVisible}" />
+
+                  <StackPanel Spacing="4" IsVisible="{Binding IsLayerSectionVisible}">
+                    <Button Width="32" Height="32" Classes="toolPaletteItem" Classes.selected="{Binding IsLayer1Selected}" Command="{Binding SelectLayer1Command}" ToolTip.Tip="Layer 1">
+                      <Image Classes="toolPaletteImage" Source="avares://MlssStudio.App/Assets/Icons/layer-bottom.png" />
+                    </Button>
+                    <Button Width="32" Height="32" Classes="toolPaletteItem" Classes.selected="{Binding IsLayer2Selected}" Command="{Binding SelectLayer2Command}" ToolTip.Tip="Layer 2">
+                      <Image Classes="toolPaletteImage" Source="avares://MlssStudio.App/Assets/Icons/layer-middle.png" />
+                    </Button>
+                    <Button Width="32" Height="32" Classes="toolPaletteItem" Classes.selected="{Binding IsLayer3Selected}" Command="{Binding SelectLayer3Command}" ToolTip.Tip="Layer 3">
+                      <Image Classes="toolPaletteImage" Source="avares://MlssStudio.App/Assets/Icons/layer-top.png" />
+                    </Button>
+                  </StackPanel>
+
+                  <Border Classes="toolPaletteSharedLine" IsVisible="{Binding IsLayerSectionVisible}" />
+
+                  <StackPanel Spacing="4" IsVisible="{Binding IsPaintingSectionVisible}">
+                    <Button Width="32" Height="32" Classes="toolPaletteItem" Classes.selected="{Binding IsPaintPencilSelected}" Command="{Binding SelectPencilCommand}" ToolTip.Tip="Pencil">
+                      <Image Classes="toolPaletteImage" Source="avares://MlssStudio.App/Assets/Icons/pencil.png" />
+                    </Button>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+
+              <Grid Grid.Row="0" Grid.Column="2">
+                <Border Classes="workspaceShell">
+                  <Grid RowDefinitions="Auto,*">
+                    <Border Grid.Row="0" Classes="workspaceHeaderSurface">
+                      <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                          <TextBlock Classes="workspaceTitleText" Text="{Binding WorkspaceTitle}" />
+                          <TextBlock Classes="workspaceMetaText" Text="{Binding WorkspaceSubtitle}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                          <TextBlock Text="Spawn" Classes="workspaceMetaText" VerticalAlignment="Center" />
+                          <TextBlock Text="M" FontWeight="Bold" Foreground="#EF4444" VerticalAlignment="Center" />
+                          <TextBlock Text="{Binding MarioDebugPositionText}" Classes="workspaceMetaText" VerticalAlignment="Center" />
+                          <TextBlock Text="L" FontWeight="Bold" Foreground="#22C55E" VerticalAlignment="Center" />
+                          <TextBlock Text="{Binding LuigiDebugPositionText}" Classes="workspaceMetaText" VerticalAlignment="Center" />
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            Name="MapEditorViewport"
+                            Classes="mapViewportSurface"
+                            Padding="0"
+                            Focusable="True"
+                            PointerEntered="MapEditorViewport_PointerEntered"
+                            PointerExited="MapEditorViewport_PointerExited"
+                            PointerPressed="MapEditorViewport_PointerPressed"
+                            PointerMoved="MapEditorViewport_PointerMoved"
+                            PointerReleased="MapEditorViewport_PointerReleased"
+                            PointerCaptureLost="MapEditorViewport_PointerCaptureLost"
+                            KeyDown="MapEditorViewport_KeyDown"
+                            KeyUp="MapEditorViewport_KeyUp"
+                            LostFocus="MapEditorViewport_LostFocus"
+                            SizeChanged="MapEditorViewport_SizeChanged">
+                      <ScrollViewer Classes="mapViewportScroll"
+                                    Name="MapEditorScrollViewer"
+                                    AllowAutoHide="False"
+                                    HorizontalScrollBarVisibility="Visible"
+                                    VerticalScrollBarVisibility="Visible"
+                                    ScrollChanged="MapEditorScrollViewer_ScrollChanged">
+                        <Canvas Width="{Binding MapVirtualWidth}" Height="{Binding MapVirtualHeight}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                          <Canvas Width="{Binding MapProjectedWidth}" Height="{Binding MapProjectedHeight}" Canvas.Left="{Binding MapPaddingLeft}" Canvas.Top="{Binding MapPaddingTop}">
+                            <Image Source="{Binding MapBackgroundImage}" Width="{Binding MapProjectedWidth}" Height="{Binding MapProjectedHeight}" Stretch="Fill" RenderOptions.BitmapInterpolationMode="None" Canvas.Left="0" Canvas.Top="0" />
+                            <Image Name="MapEditorImage"
+                                   Source="{Binding MapEditorImage}"
+                                   Width="{Binding MapProjectedWidth}"
+                                   Height="{Binding MapProjectedHeight}"
+                                   Stretch="Fill"
+                                   RenderOptions.BitmapInterpolationMode="None"
+                                   Canvas.Left="0"
+                                   Canvas.Top="0"
+                                   PointerPressed="MapEditorImage_PointerPressed"
+                                   PointerMoved="MapEditorImage_PointerMoved"
+                                   PointerReleased="MapEditorImage_PointerReleased"
+                                   PointerExited="MapEditorImage_PointerExited" />
+                            <controls:SolidityHexOverlay Values="{Binding SolidityOverlayValues}"
+                                                         MapWidthTiles="{Binding MapWidthTiles}"
+                                                         MapHeightTiles="{Binding MapHeightTiles}"
+                                                         SolidityWidthTiles="{Binding SolidityOverlayWidthTiles}"
+                                                         SolidityHeightTiles="{Binding SolidityOverlayHeightTiles}"
+                                                         Zoom="{Binding MapZoom}"
+                                                         IsOverlayEnabled="{Binding ShowSolidityHexOverlay}"
+                                                         Width="{Binding MapProjectedWidth}"
+                                                         Height="{Binding MapProjectedHeight}"
+                                                         Canvas.Left="0"
+                                                         Canvas.Top="0"
+                                                         IsHitTestVisible="False" />
+                            <Border Name="MarioDebugMarker" Width="18" Height="18" CornerRadius="9" Background="#E6EF4444" BorderBrush="#FFFFFFFF" BorderThickness="1"
+                                    Canvas.Left="{Binding MarioDebugCanvasX}" Canvas.Top="{Binding MarioDebugCanvasY}"
+                                    IsVisible="{Binding HasRoomSelection}" IsHitTestVisible="{Binding CanDragDebugSpawns}"
+                                    Cursor="Hand" ToolTip.Tip="Drag Mario's playtest position"
+                                    PointerPressed="MarioDebugMarker_PointerPressed"
+                                    PointerMoved="DebugMarker_PointerMoved"
+                                    PointerReleased="DebugMarker_PointerReleased"
+                                    PointerCaptureLost="DebugMarker_PointerCaptureLost">
+                              <TextBlock Text="M" Margin="0,0,0,2" FontSize="11" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <Border Name="LuigiDebugMarker" Width="18" Height="18" CornerRadius="9" Background="#E622C55E" BorderBrush="#FFFFFFFF" BorderThickness="1"
+                                    Canvas.Left="{Binding LuigiDebugCanvasX}" Canvas.Top="{Binding LuigiDebugCanvasY}"
+                                    IsVisible="{Binding HasRoomSelection}" IsHitTestVisible="{Binding CanDragDebugSpawns}"
+                                    Cursor="Hand" ToolTip.Tip="Drag Luigi's playtest position"
+                                    PointerPressed="LuigiDebugMarker_PointerPressed"
+                                    PointerMoved="DebugMarker_PointerMoved"
+                                    PointerReleased="DebugMarker_PointerReleased"
+                                    PointerCaptureLost="DebugMarker_PointerCaptureLost">
+                              <TextBlock Text="L" Margin="0,0,0,2" FontSize="11" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <controls:MarchingAntsRect SelectionRect="{Binding MapHoverSelectionRect}" IsSelectionVisible="{Binding MapHoverSelectionVisible}" Width="{Binding MapProjectedWidth}" Height="{Binding MapProjectedHeight}" Canvas.Left="0" Canvas.Top="0" IsHitTestVisible="False" />
+                          </Canvas>
+                        </Canvas>
+                      </ScrollViewer>
+                    </Border>
+                  </Grid>
+                </Border>
+              </Grid>
+            </Grid>
+
+            <Border Height="40" Grid.Row="1" Classes="mapStatusShell">
+              <Grid ColumnDefinitions="584,1,*">
+                <TextBlock Grid.Column="0"
+                           Margin="14,0"
+                           VerticalAlignment="Center"
+                           Classes="statusSecondary"
+                           Text="{Binding StatusMessage}"
+                           TextTrimming="CharacterEllipsis" />
+                <Border Grid.Column="1" Classes="mapStatusDivider" />
+                <Grid Grid.Column="2" ColumnDefinitions="*,Auto,Auto" VerticalAlignment="Center">
+                  <TextBlock Grid.Column="0"
+                             Margin="14,0,0,0"
+                             VerticalAlignment="Center"
+                             Classes="techText"
+                             Text="{Binding MapHoverInfoText}"
+                             TextTrimming="CharacterEllipsis" />
+                  <ItemsControl Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center" ItemsSource="{Binding LayerPointerItems}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="6" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Border Padding="8,2"
+                                MinHeight="22"
+                                VerticalAlignment="Center"
+                                Classes="layerPointerPill"
+                                Classes.shared="{Binding IsShared}"
+                                ToolTip.Tip="{Binding TooltipText}"
+                                ToolTip.ShowDelay="150">
+                          <Grid ColumnDefinitions="Auto,Auto" VerticalAlignment="Center">
+                            <TextBlock Grid.Column="0" Margin="0,0,5,0" VerticalAlignment="Center" Classes="layerPointerText" Classes.shared="{Binding IsShared}" Text="{Binding DisplayText}" />
+                            <Canvas Grid.Column="1" Width="12" Height="12" VerticalAlignment="Center" IsVisible="{Binding IsShared}">
+                              <Path Classes="layerPointerWarningStroke" Data="M6,1 L11,10 L1,10 Z" />
+                              <Line Classes="layerPointerWarningStroke" StartPoint="6,4" EndPoint="6,7.2" />
+                              <Ellipse Fill="{DynamicResource WarningBrush}" Width="1.2" Height="1.2" Canvas.Left="5.4" Canvas.Top="8.3" />
+                            </Canvas>
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <StackPanel Grid.Column="2" Margin="0,0,14,0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="8">
+                    <Slider Width="128" Minimum="0" Maximum="4" TickFrequency="1" IsSnapToTickEnabled="True" Classes="zoomSlider" Value="{Binding MapZoomStepIndex, Mode=TwoWay}" />
+                    <TextBlock VerticalAlignment="Center" Classes="techText" Text="{Binding MapZoomText}" />
+                  </StackPanel>
+                </Grid>
+              </Grid>
+            </Border>
+          </Grid>
+        </Border>
+
+      <Border Grid.Row="1" Classes="pageSurface" IsVisible="{Binding IsTilesetTabSelected}">
+          <Grid RowDefinitions="Auto,*" Margin="12">
+            <Border Grid.Row="0" Classes="workspaceHeaderSurface">
+              <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <TextBlock VerticalAlignment="Center" Classes="workspaceTitleText" Text="Tileset Viewer" />
+                <TextBlock VerticalAlignment="Center" Classes="workspaceMetaText" Text="Slot" />
+                <NumericUpDown Width="100" Minimum="1" Maximum="2" Classes="editorInput" Value="{Binding TileViewerSlot, Mode=TwoWay}" />
+              </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Margin="0,12,0,0" Classes="editorSurface" Padding="10">
+              <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Image Source="{Binding TileViewerImage}" Stretch="None" />
+              </ScrollViewer>
+            </Border>
+          </Grid>
+        </Border>
+    </Grid>
+  </DockPanel>
+</Window>
