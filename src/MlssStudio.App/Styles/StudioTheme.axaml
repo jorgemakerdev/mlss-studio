@@ -1,0 +1,982 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <Color x:Key="BgCanvas">#18181B</Color>
+    <Color x:Key="BgSurface1">#1E1E26</Color>
+    <Color x:Key="BgSurface2">#272733</Color>
+    <Color x:Key="BgSurface3">#30303A</Color>
+    <Color x:Key="MapWorkspace">#17171E</Color>
+    <Color x:Key="BorderSubtle">#3B3E4E</Color>
+    <Color x:Key="BorderStrong">#585D74</Color>
+    <Color x:Key="TextPrimary">#EEF0F8</Color>
+    <Color x:Key="TextSecondary">#B3B4C4</Color>
+    <Color x:Key="TextMuted">#858696</Color>
+    <Color x:Key="Accent">#3B82F6</Color>
+    <Color x:Key="AccentHover">#5B96F8</Color>
+    <Color x:Key="AccentPressed">#1D4DD4</Color>
+    <Color x:Key="AccentSoft">#2E2B4A87</Color>
+    <Color x:Key="AccentSoftStrong">#423B82F6</Color>
+    <Color x:Key="Warning">#A89780</Color>
+    <Color x:Key="WarningSoft">#332E281F</Color>
+    <Color x:Key="Success">#8FA08F</Color>
+    <Color x:Key="SuccessSoft">#26313A31</Color>
+    <Color x:Key="ScrollTrack">#14141A</Color>
+    <Color x:Key="ScrollThumb">#8A9494A8</Color>
+    <Color x:Key="ScrollThumbHover">#B0B0C4</Color>
+
+    <SolidColorBrush x:Key="BgCanvasBrush" Color="{StaticResource BgCanvas}" />
+    <SolidColorBrush x:Key="BgSurface1Brush" Color="{StaticResource BgSurface1}" />
+    <SolidColorBrush x:Key="BgSurface2Brush" Color="{StaticResource BgSurface2}" />
+    <SolidColorBrush x:Key="BgSurface3Brush" Color="{StaticResource BgSurface3}" />
+    <SolidColorBrush x:Key="MenuSurfaceBrush" Color="{StaticResource BgSurface2}" />
+    <SolidColorBrush x:Key="MapWorkspaceBrush" Color="{StaticResource MapWorkspace}" />
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtle}" />
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrong}" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimary}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondary}" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMuted}" />
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource Accent}" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHover}" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressed}" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="{StaticResource AccentSoft}" />
+    <SolidColorBrush x:Key="AccentSoftStrongBrush" Color="{StaticResource AccentSoftStrong}" />
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource Warning}" />
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="{StaticResource WarningSoft}" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource Success}" />
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="{StaticResource SuccessSoft}" />
+    <SolidColorBrush x:Key="ScrollTrackBrush" Color="{StaticResource ScrollTrack}" />
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="{StaticResource ScrollThumb}" />
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="{StaticResource ScrollThumbHover}" />
+
+    <LinearGradientBrush x:Key="WindowShellBrush" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Offset="0.0" Color="#272733" />
+      <GradientStop Offset="1.0" Color="#181820" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="HeaderSurfaceBrush" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Offset="0.0" Color="#242430" />
+      <GradientStop Offset="1.0" Color="#1A1A23" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SidebarSurfaceBrush" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Offset="0.0" Color="#2A2A36" />
+      <GradientStop Offset="1.0" Color="#1E1E26" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PanelSurfaceBrush" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Offset="0.0" Color="#30303A" />
+      <GradientStop Offset="1.0" Color="#1E1E26" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PanelRaisedBrush" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Offset="0.0" Color="#333342" />
+      <GradientStop Offset="1.0" Color="#242430" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="ControlSurfaceBrush" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Offset="0.0" Color="#343442" />
+      <GradientStop Offset="1.0" Color="#292935" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="WorkspaceSurfaceBrush" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Offset="0.0" Color="#2A2A36" />
+      <GradientStop Offset="1.0" Color="#1E1E26" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="StatusSurfaceBrush" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Offset="0.0" Color="#292935" />
+      <GradientStop Offset="1.0" Color="#20202A" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="ViewportSurfaceBrush" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Offset="0.0" Color="#1F1F29" />
+      <GradientStop Offset="1.0" Color="#14141A" />
+    </LinearGradientBrush>
+
+    <CornerRadius x:Key="RadiusSm">5</CornerRadius>
+    <CornerRadius x:Key="RadiusMd">8</CornerRadius>
+    <CornerRadius x:Key="RadiusLg">12</CornerRadius>
+    <x:Double x:Key="SpaceXs">4</x:Double>
+    <x:Double x:Key="SpaceSm">6</x:Double>
+    <x:Double x:Key="SpaceMd">8</x:Double>
+    <x:Double x:Key="SpaceLg">12</x:Double>
+    <x:Double x:Key="SpaceXl">16</x:Double>
+    <Thickness x:Key="StrokeThin">1</Thickness>
+    <x:Double x:Key="StrokeRegular">1.5</x:Double>
+  </Styles.Resources>
+
+  <Style Selector="Window.appWindow">
+    <Setter Property="Background" Value="{DynamicResource WindowShellBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="FontFamily" Value="Inter" />
+  </Style>
+
+  <Style Selector="Window.studioModal">
+    <Setter Property="Background" Value="{DynamicResource WindowShellBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="FontFamily" Value="Inter" />
+  </Style>
+
+  <Style Selector="Border.studioModalSurface">
+    <Setter Property="Background" Value="{DynamicResource PanelSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="16" />
+  </Style>
+
+  <Style Selector="TextBlock.studioModalText">
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="LineHeight" Value="20" />
+  </Style>
+
+  <Style Selector="TextBox.studioModalData">
+    <Setter Property="Background" Value="{DynamicResource BgCanvasBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusMd}" />
+    <Setter Property="Padding" Value="10" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="CaretBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <Style Selector="TextBox.studioModalData:focus">
+    <Setter Property="Background" Value="{DynamicResource BgCanvasBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentSoftStrongBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <Style Selector="TextBox.studioModalData:focus /template/ Border#PART_BorderElement, TextBox.studioModalData:focus-within /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource BgCanvasBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentSoftStrongBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <Style Selector="Button.studioModalButton">
+    <Setter Property="Background" Value="{DynamicResource ControlSurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusMd}" />
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="Padding" Value="14,6" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="Button.studioModalButton:pointerover">
+    <Setter Property="Background" Value="{DynamicResource BgSurface3Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TextMutedBrush}" />
+  </Style>
+
+  <Style Selector="Button.studioModalButton:pressed">
+    <Setter Property="Background" Value="{DynamicResource BgSurface1Brush}" />
+  </Style>
+
+  <Style Selector="Button.studioModalButton.primary">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentHoverBrush}" />
+  </Style>
+
+  <Style Selector="Button.studioModalButton.primary:pointerover">
+    <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+  </Style>
+
+  <Style Selector="Button.studioModalButton.primary:pressed">
+    <Setter Property="Background" Value="{DynamicResource AccentPressedBrush}" />
+  </Style>
+
+  <Style Selector="Border.headerSurface">
+    <Setter Property="Background" Value="{DynamicResource HeaderSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="12,4" />
+  </Style>
+
+  <Style Selector="Border.pageSurface">
+    <Setter Property="Background" Value="{DynamicResource PanelSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="CornerRadius" Value="0,12,12,12" />
+  </Style>
+
+  <Style Selector="Border.tabRegionSurface">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+
+  <Style Selector="Border.sidebarShell">
+    <Setter Property="Background" Value="{DynamicResource SidebarSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,1,0" />
+    <Setter Property="Padding" Value="12" />
+  </Style>
+
+  <Style Selector="Border.workspaceShell">
+    <Setter Property="Background" Value="{DynamicResource WorkspaceSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0,12,0,0" />
+  </Style>
+
+  <Style Selector="Border.workspaceHeaderSurface">
+    <Setter Property="Background" Value="{DynamicResource PanelRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="CornerRadius" Value="0,12,0,0" />
+    <Setter Property="Padding" Value="14,9" />
+  </Style>
+
+  <Style Selector="Border.tileInfoSurface">
+    <Setter Property="Background" Value="{DynamicResource PanelRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="CornerRadius" Value="0,10" />
+    <Setter Property="Padding" Value="10, 10, 10, 6" />
+  </Style>
+
+  <Style Selector="Border.layerStripSurface">
+    <Setter Property="Background" Value="{DynamicResource BgSurface1Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusMd}" />
+    <Setter Property="Padding" Value="1" />
+  </Style>
+
+  <Style Selector="Border.roomBrowserSurface">
+    <Setter Property="Background" Value="{DynamicResource PanelSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+  </Style>
+
+  <Style Selector="Border.roomBrowserHeader">
+    <Setter Property="Background" Value="{DynamicResource PanelRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="10,8" />
+
+    <Setter Property="CornerRadius" Value="10, 10, 0, 0" />
+  </Style>
+
+  <Style Selector="Border.mapStatusShell">
+    <Setter Property="Background" Value="{DynamicResource StatusSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="CornerRadius" Value="0,0,12,12" />
+    <Setter Property="MinHeight" Value="40" />
+  </Style>
+
+  <Style Selector="Border.mapStatusDivider">
+    <Setter Property="Background" Value="{DynamicResource BorderStrongBrush}" />
+    <Setter Property="Width" Value="1" />
+    <Setter Property="Margin" Value="0,9" />
+  </Style>
+
+  <Style Selector="TabControl.mainTabs">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+
+  <Style Selector="TabControl.mainTabs TabStrip">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Margin" Value="0,0,0,-1" />
+    <Setter Property="Padding" Value="10,0,10,0" />
+  </Style>
+
+  <Style Selector="TabControl.mainTabs TabItem">
+    <Setter Property="Background" Value="{DynamicResource BgSurface1Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource StrokeThin}" />
+    <Setter Property="CornerRadius" Value="10,10,0,0" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="Margin" Value="0,0,6,0" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="TabControl.mainTabs TabItem:pointerover">
+    <Setter Property="Background" Value="{DynamicResource PanelRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="TabControl.mainTabs TabItem:selected">
+    <Setter Property="Background" Value="{DynamicResource PanelSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentSoftStrongBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="Button.mainTabItem">
+    <Setter Property="Background" Value="{DynamicResource BgSurface1Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="1,1,1,1" />
+    <Setter Property="CornerRadius" Value="10,10,0,0" />
+    <Setter Property="Padding" Value="16,0,16,1" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="Margin" Value="0,0,6,0" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="Button.mainTabItem AccessText">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="Button.mainTabItem:pointerover">
+    <Setter Property="Background" Value="{DynamicResource PanelRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="Button.mainTabItem.selected">
+    <Setter Property="Background" Value="{DynamicResource PanelSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentSoftStrongBrush}" />
+    <Setter Property="BorderThickness" Value="1,1,1,0" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="Margin" Value="0,0,6,-1" />
+    <Setter Property="Padding" Value="16,0,16,2" />
+    <Setter Property="Panel.ZIndex" Value="1" />
+  </Style>
+
+  <Style Selector="Menu.topMenu">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <Style Selector="MenuItem.topMenuRoot">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="Margin" Value="0,0,2,0" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+
+  <Style Selector="MenuItem.topMenuRoot:pointerover, MenuItem.topMenuRoot:open">
+    <Setter Property="Background" Value="#14FFFFFF" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="MenuItem.topMenuItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="Padding" Value="10,7" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusSm}" />
+  </Style>
+
+  <Style Selector="MenuItem.topMenuItem:pointerover, MenuItem.topMenuItem:focus, MenuItem.topMenuItem:open, MenuItem.topMenuItem:selected">
+    <Setter Property="Background" Value="#14FFFFFF" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="ContextMenu.studioMenu">
+    <Setter Property="Background" Value="{DynamicResource MenuSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusMd}" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <Style Selector="ContextMenu.studioMenu MenuItem.studioMenuItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="Padding" Value="10,7" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusSm}" />
+  </Style>
+
+  <Style Selector="ContextMenu.studioMenu MenuItem.studioMenuItem:pointerover, ContextMenu.studioMenu MenuItem.studioMenuItem:focus, ContextMenu.studioMenu MenuItem.studioMenuItem:open, ContextMenu.studioMenu MenuItem.studioMenuItem:selected">
+    <Setter Property="Background" Value="#14FFFFFF" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="ContextMenu.studioMenu MenuItem.studioMenuItem:disabled, MenuItem.topMenuItem:disabled">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="Opacity" Value="0.65" />
+  </Style>
+
+  <Style Selector="TextBlock.statusPrimary">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.statusSecondary">
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.statusMuted">
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.workspaceTitleText">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="TextBlock.workspaceMetaText">
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
+  <Style Selector="TextBlock.workspaceRoomText">
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+
+  <Style Selector="Border.stateBadge">
+    <Setter Property="Background" Value="#14FFFFFF" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource StrokeThin}" />
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="Padding" Value="10,3" />
+  </Style>
+
+  <Style Selector="Border.stateBadge.saved">
+    <Setter Property="Background" Value="{DynamicResource SuccessSoftBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+  </Style>
+
+  <Style Selector="Border.stateBadge.unsaved">
+    <Setter Property="Background" Value="{DynamicResource WarningSoftBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
+  </Style>
+
+  <Style Selector="Path.stateIconSaved">
+    <Setter Property="Fill" Value="Transparent" />
+    <Setter Property="Stroke" Value="{DynamicResource SuccessBrush}" />
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="StrokeJoin" Value="Round" />
+  </Style>
+
+  <Style Selector="Path.stateIconUnsaved">
+    <Setter Property="Fill" Value="Transparent" />
+    <Setter Property="Stroke" Value="{DynamicResource WarningBrush}" />
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="StrokeJoin" Value="Round" />
+  </Style>
+
+  <Style Selector="Border.editorSurface">
+    <Setter Property="Background" Value="{DynamicResource PanelSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="0,10" />
+  </Style>
+
+  <Style Selector="Button.compactButton">
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Padding" Value="8,3" />
+    <Setter Property="FontSize" Value="11" />
+  </Style>
+
+  <Style Selector="Border.mapViewportSurface">
+    <Setter Property="Background" Value="{DynamicResource ViewportSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+
+  <Style Selector="Border.toolPaletteSurface">
+    <Setter Property="Background" Value="{DynamicResource SidebarSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,1,0" />
+    <Setter Property="Padding" Value="6, 12" />
+  </Style>
+
+  <Style Selector="Button.toolPaletteItem">
+    <Setter Property="Background" Value="{DynamicResource ControlSurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusMd}" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+
+  <Style Selector="Button.toolPaletteItem:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="Button.toolPaletteItem.selected">
+    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <Style Selector="Button.toolPaletteItem.inactive">
+    <Setter Property="Background" Value="{DynamicResource BgSurface1Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="Opacity" Value="0.6" />
+  </Style>
+
+  <Style Selector="Image.toolPaletteImage">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Stretch" Value="Uniform" />
+  </Style>
+
+  <Style Selector="Border.toolPaletteSharedLine">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Margin" Value="4,8" />
+    <Setter Property="Background" Value="{DynamicResource BorderStrongBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.editorLabel">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="TextBlock.techText">
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="FontFamily" Value="Consolas" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
+  <Style Selector="ComboBox.editorInput, NumericUpDown.editorInput, TextBox.editorInput">
+    <Setter Property="Background" Value="{DynamicResource ControlSurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource StrokeThin}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusMd}" />
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="Padding" Value="10,0" />
+  </Style>
+
+  <Style Selector="ComboBox.editorInput:pointerover, NumericUpDown.editorInput:pointerover, TextBox.editorInput:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+  </Style>
+
+  <Style Selector="ComboBox.editorInput:focus, NumericUpDown.editorInput:focus, TextBox.editorInput:focus">
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <Style Selector="TextBox.editorInput">
+    <Setter Property="SelectionBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="CaretBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <Style Selector="TextBox.roomSearchInput">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+
+  <Style Selector="TextBox.roomSearchInput:focus, TextBox.roomSearchInput:focus-within">
+    <Setter Property="Background" Value="{DynamicResource ControlSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentSoftStrongBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <Style Selector="TextBox.roomSearchInput:focus /template/ Border#PART_BorderElement, TextBox.roomSearchInput:focus-within /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource ControlSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentSoftStrongBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <Style Selector="ListBox.roomList">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="8,8,8,8" />
+    <Setter Property="CornerRadius" Value="0, 0, 10, 10" />
+  </Style>
+
+  <Style Selector="ListBox.roomList ScrollViewer">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <Style Selector="ListBox.roomList ListBoxItem">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="10,8" />
+    <Setter Property="Margin" Value="0,0,0,2" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusSm}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="ListBox.roomList ListBoxItem:pointerover">
+    <Setter Property="Background" Value="#14FFFFFF" />
+  </Style>
+
+  <Style Selector="ListBox.roomList ListBoxItem:selected">
+    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentSoftStrongBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <Style Selector="Border.layerItem">
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <Style Selector="Border.layerItem:pointerover">
+    <Setter Property="Background" Value="{DynamicResource PanelRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+  </Style>
+
+  <Style Selector="Border.layerItem.focused">
+    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <Style Selector="Border.layerItem.hidden">
+    <Setter Property="Background" Value="#17171E" />
+    <Setter Property="Opacity" Value="0.72" />
+  </Style>
+
+  <Style Selector="Border.layerItem.focused.hidden">
+    <Setter Property="Background" Value="#232A38" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Opacity" Value="0.84" />
+  </Style>
+
+  <Style Selector="TextBlock.layerItemLabel">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="FontFamily" Value="Consolas" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
+  <Style Selector="Button.layerEyeButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+
+  <Style Selector="Button.layerEyeButton Path.layerEyeStroke">
+    <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="StrokeThickness" Value="{DynamicResource StrokeRegular}" />
+    <Setter Property="StrokeJoin" Value="Round" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="Fill" Value="Transparent" />
+  </Style>
+
+  <Style Selector="Button.layerEyeButton Ellipse.layerEyeStroke">
+    <Setter Property="Fill" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+
+  <Style Selector="Button.layerEyeButton.hidden Path.layerEyeStroke">
+    <Setter Property="Stroke" Value="{DynamicResource TextMutedBrush}" />
+  </Style>
+
+  <Style Selector="Button.layerEyeButton.hidden Ellipse.layerEyeStroke">
+    <Setter Property="Fill" Value="{DynamicResource TextMutedBrush}" />
+  </Style>
+
+  <Style Selector="Border.layerPointerPill">
+    <Setter Property="Background" Value="{DynamicResource ControlSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource StrokeThin}" />
+    <Setter Property="CornerRadius" Value="999" />
+  </Style>
+
+  <Style Selector="Border.layerPointerPill.shared">
+    <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
+    <Setter Property="Background" Value="{DynamicResource WarningSoftBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.layerPointerText">
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="FontFamily" Value="Consolas" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="Padding" Value="0,5,0,0" />
+  </Style>
+
+  <Style Selector="TextBlock.layerPointerText.shared">
+    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+  </Style>
+
+  <Style Selector="Path.layerPointerWarningStroke, Line.layerPointerWarningStroke">
+    <Setter Property="Stroke" Value="{DynamicResource WarningBrush}" />
+    <Setter Property="StrokeThickness" Value="1.2" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="Fill" Value="Transparent" />
+  </Style>
+
+  <Style Selector="Slider.zoomSlider">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Background" Value="{DynamicResource ScrollTrackBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Height" Value="14" />
+  </Style>
+
+  <Style Selector="Slider.zoomSlider /template/ Thumb">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="4" />
+    <Setter Property="Background" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="ScrollViewer">
+    <Setter Property="AllowAutoHide" Value="False" />
+  </Style>
+
+  <Style Selector="ScrollViewer.mapViewportScroll /template/ ScrollBar, TextBox.studioModalData /template/ ScrollViewer /template/ ScrollBar">
+    <Setter Property="AllowAutoHide" Value="False" />
+    <Setter Property="Background" Value="{DynamicResource BgCanvasBrush}" />
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
+  <Style Selector="ScrollViewer.mapViewportScroll /template/ ScrollBar:vertical, TextBox.studioModalData /template/ ScrollViewer /template/ ScrollBar:vertical">
+    <Setter Property="Width" Value="6" />
+    <Setter Property="MinWidth" Value="6" />
+    <Setter Property="Padding" Value="1,4,1,4" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="0">
+          <Track Name="PART_Track"
+                 Width="{TemplateBinding Width}"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch"
+                 DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+                 IsDirectionReversed="True"
+                 Maximum="{TemplateBinding Maximum}"
+                 Minimum="{TemplateBinding Minimum}"
+                 Orientation="{TemplateBinding Orientation}"
+                 ViewportSize="{TemplateBinding ViewportSize}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}">
+            <Track.DecreaseButton>
+              <RepeatButton Name="PART_PageUpButton"
+                            Margin="0"
+                            Padding="0"
+                            Focusable="False"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent" />
+            </Track.DecreaseButton>
+            <Track.IncreaseButton>
+              <RepeatButton Name="PART_PageDownButton"
+                            Margin="0"
+                            Padding="0"
+                            Focusable="False"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent" />
+            </Track.IncreaseButton>
+            <Thumb Name="MainThumb"
+                   Width="4"
+                   MinHeight="16"
+                   Background="{DynamicResource BorderStrongBrush}" />
+          </Track>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="ScrollViewer.mapViewportScroll /template/ ScrollBar:horizontal, TextBox.studioModalData /template/ ScrollViewer /template/ ScrollBar:horizontal">
+    <Setter Property="Height" Value="6" />
+    <Setter Property="MinHeight" Value="6" />
+    <Setter Property="Padding" Value="4,1,4,1" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="0">
+          <Track Name="PART_Track"
+                 Height="{TemplateBinding Height}"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch"
+                 DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+                 IsDirectionReversed="False"
+                 Maximum="{TemplateBinding Maximum}"
+                 Minimum="{TemplateBinding Minimum}"
+                 Orientation="{TemplateBinding Orientation}"
+                 ViewportSize="{TemplateBinding ViewportSize}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}">
+            <Track.DecreaseButton>
+              <RepeatButton Name="PART_PageUpButton"
+                            Margin="0"
+                            Padding="0"
+                            Focusable="False"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent" />
+            </Track.DecreaseButton>
+            <Track.IncreaseButton>
+              <RepeatButton Name="PART_PageDownButton"
+                            Margin="0"
+                            Padding="0"
+                            Focusable="False"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent" />
+            </Track.IncreaseButton>
+            <Thumb Name="MainThumb"
+                   Height="4"
+                   MinWidth="16"
+                   Background="{DynamicResource BorderStrongBrush}" />
+          </Track>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="ScrollViewer.mapViewportScroll /template/ ScrollBar /template/ Thumb, ListBox.roomList /template/ ScrollViewer /template/ ScrollBar /template/ Thumb, TextBox.studioModalData /template/ ScrollViewer /template/ ScrollBar /template/ Thumb">
+    <Setter Property="Background" Value="{DynamicResource BorderStrongBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="MinHeight" Value="16" />
+    <Setter Property="MinWidth" Value="16" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="999" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="ScrollViewer.mapViewportScroll /template/ ScrollBar:pointerover /template/ Thumb, ListBox.roomList /template/ ScrollViewer /template/ ScrollBar:pointerover /template/ Thumb, TextBox.studioModalData /template/ ScrollViewer /template/ ScrollBar:pointerover /template/ Thumb">
+    <Setter Property="Background" Value="{DynamicResource AccentSoftStrongBrush}" />
+  </Style>
+
+  <Style Selector="ScrollViewer.mapViewportScroll /template/ ScrollBar:pressed /template/ Thumb, ListBox.roomList /template/ ScrollViewer /template/ ScrollBar:pressed /template/ Thumb, TextBox.studioModalData /template/ ScrollViewer /template/ ScrollBar:pressed /template/ Thumb">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <Style Selector="ScrollViewer.mapViewportScroll /template/ ScrollBar /template/ Button#PART_PageUpButton, TextBox.studioModalData /template/ ScrollViewer /template/ ScrollBar /template/ Button#PART_PageUpButton">
+    <Setter Property="Background" Value="{DynamicResource BgCanvasBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+
+  <Style Selector="ScrollViewer.mapViewportScroll /template/ ScrollBar /template/ Button#PART_PageDownButton, TextBox.studioModalData /template/ ScrollViewer /template/ ScrollBar /template/ Button#PART_PageDownButton">
+    <Setter Property="Background" Value="{DynamicResource BgCanvasBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+
+  <Style Selector="ListBox.roomList /template/ ScrollViewer /template/ ScrollBar">
+    <Setter Property="AllowAutoHide" Value="False" />
+    <Setter Property="Background" Value="{DynamicResource BgCanvasBrush}" />
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
+  <Style Selector="ListBox.roomList /template/ ScrollViewer /template/ ScrollBar:vertical">
+    <Setter Property="Width" Value="6" />
+    <Setter Property="MinWidth" Value="6" />
+    <Setter Property="Padding" Value="1,4,1,4" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="0">
+          <Track Name="PART_Track"
+                 Width="{TemplateBinding Width}"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch"
+                 DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+                 IsDirectionReversed="True"
+                 Maximum="{TemplateBinding Maximum}"
+                 Minimum="{TemplateBinding Minimum}"
+                 Orientation="{TemplateBinding Orientation}"
+                 ViewportSize="{TemplateBinding ViewportSize}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}">
+            <Track.DecreaseButton>
+              <RepeatButton Name="PART_PageUpButton"
+                            Margin="0"
+                            Padding="0"
+                            Focusable="False"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent" />
+            </Track.DecreaseButton>
+            <Track.IncreaseButton>
+              <RepeatButton Name="PART_PageDownButton"
+                            Margin="0"
+                            Padding="0"
+                            Focusable="False"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent" />
+            </Track.IncreaseButton>
+            <Thumb Name="MainThumb"
+                   Width="4"
+                   MinHeight="16"
+                   Background="{DynamicResource BorderStrongBrush}" />
+          </Track>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="ListBox.roomList /template/ ScrollViewer /template/ ScrollBar:horizontal">
+    <Setter Property="Height" Value="6" />
+    <Setter Property="MinHeight" Value="6" />
+    <Setter Property="Padding" Value="4,1,4,1" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="0">
+          <Track Name="PART_Track"
+                 Height="{TemplateBinding Height}"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch"
+                 DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+                 IsDirectionReversed="False"
+                 Maximum="{TemplateBinding Maximum}"
+                 Minimum="{TemplateBinding Minimum}"
+                 Orientation="{TemplateBinding Orientation}"
+                 ViewportSize="{TemplateBinding ViewportSize}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}">
+            <Track.DecreaseButton>
+              <RepeatButton Name="PART_PageUpButton"
+                            Margin="0"
+                            Padding="0"
+                            Focusable="False"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent" />
+            </Track.DecreaseButton>
+            <Track.IncreaseButton>
+              <RepeatButton Name="PART_PageDownButton"
+                            Margin="0"
+                            Padding="0"
+                            Focusable="False"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent" />
+            </Track.IncreaseButton>
+            <Thumb Name="MainThumb"
+                   Height="4"
+                   MinWidth="16"
+                   Background="{DynamicResource BorderStrongBrush}" />
+          </Track>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="ListBox.roomList /template/ ScrollViewer /template/ ScrollBar /template/ Button#PART_PageUpButton">
+    <Setter Property="Background" Value="{DynamicResource BgCanvasBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+
+  <Style Selector="ListBox.roomList /template/ ScrollViewer /template/ ScrollBar /template/ Button#PART_PageDownButton">
+    <Setter Property="Background" Value="{DynamicResource BgCanvasBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+
+  <Style Selector="MenuItem.topMenuRoot /template/ Popup FlyoutPresenter, MenuItem.topMenuItem /template/ Popup FlyoutPresenter">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusMd}" />
+    <Setter Property="Background" Value="{DynamicResource MenuSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+</Styles>
